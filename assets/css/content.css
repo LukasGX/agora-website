@@ -387,6 +387,13 @@
   border-radius: var(--radius-2xl);
 }
 
+/* Hochformat-Foto als breiter Ausschnitt mit den Gesichtern im Bild. */
+.photo--crop img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
 .photo figcaption {
   margin-top: var(--space-100);
   font-size: var(--text-sm);

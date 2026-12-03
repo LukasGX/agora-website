@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#56070c" />
+    <meta
+      name="description"
+      content="Satelliten live: Amateurfunksatelliten und die ISS in Echtzeit über der Erde, mit Bahnlinien und Sichtbarkeit von Lindau aus."
+    />
+    <title>Satelliten live — Funkstation &amp; Smart City Lindau</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/satelliten.css" />
+    <script src="assets/js/site.js" defer></script>
+    <script src="assets/vendor/satellite.min.js" defer></script>
+    <script src="assets/js/satelliten.js" defer></script>
+  </head>
+  <body class="page-sat">
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html">
+          <img class="brand__mark" src="assets/img/logo.svg" width="36" height="36" alt="" />
+          <span>Funkstation &amp; Smart City Lindau</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a href="lorawan.html">LoRaWAN</a>
+          <a href="funkstation.html">Funkstation</a>
+          <a href="satelliten.html" aria-current="page">Satelliten</a>
+          <a href="ueber-uns.html">Über uns</a>
+          <a href="kalender.html">Kalender</a>
+          <a class="site-nav__contact" href="mailto:mail@bodensee-gymnasium.de">Kontakt</a>
+        </nav>
+        <a class="header-cta" href="mailto:mail@bodensee-gymnasium.de">Kontakt</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <canvas class="sat-map" id="sat-map" aria-hidden="true"></canvas>
+
+    <main id="main" class="sat">
+      <h1 class="sat__sr">Satelliten live</h1>
+      <p class="sat__sr" id="sat-status" role="status">Lade Bahndaten …</p>
+
+      <div class="shell sat__dock">
+        <section class="sat-detail" aria-labelledby="sat-name">
+          <div class="sat-detail__title">
+            <p class="label">Ausgewählt</p>
+            <h2 class="sat-detail__name" id="sat-name">Lade Bahndaten</h2>
+          </div>
+          <dl class="sat-facts">
+            <div>
+              <dt>Höhe</dt>
+              <dd id="sat-alt">–</dd>
+            </div>
+            <div>
+              <dt>Geschwindigkeit</dt>
+              <dd id="sat-speed">–</dd>
+            </div>
+            <div>
+              <dt>Position</dt>
+              <dd id="sat-pos">–</dd>
+            </div>
+            <div>
+              <dt>Umlaufzeit</dt>
+              <dd id="sat-period">–</dd>
+            </div>
+            <div>
+              <dt>Über Lindau</dt>
+              <dd id="sat-lindau">–</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="sat-list" id="sat-list" role="group" aria-label="Satelliten auswählen"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__title">Funkstation &amp; Smart City Lindau</p>
+          <p>P-Seminar Physik 2026/27 · Bodensee-Gymnasium Lindau</p>
+          <p class="site-footer__note">
+            Die Umsetzung hängt von Projektverlauf, technischer Machbarkeit und Finanzierung ab.
+          </p>
+        </div>
+        <nav aria-label="Projekt">
+          <p class="label">Projekt</p>
+          <ul>
+            <li><a href="lorawan.html">LoRaWAN Gateway System</a></li>
+            <li><a href="funkstation.html">Funkstation</a></li>
+            <li><a href="satelliten.html">Satelliten</a></li>
+            <li><a href="ueber-uns.html">Über uns</a></li>
+            <li><a href="kalender.html">Kalender</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Rechtliches">
+          <p class="label">Rechtliches</p>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

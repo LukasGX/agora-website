@@ -145,6 +145,14 @@ h3,
   line-height: var(--leading-xl);
 }
 
+/* Titel (h1–h3) in Archivo aus der lokalen Datei. */
+h1,
+h2,
+h3 {
+  font-family: "ArchivoTitle", "Archivo", system-ui, sans-serif;
+  font-weight: 900;
+}
+
 .title-1 {
   font-size: var(--text-xl);
   font-weight: 500;

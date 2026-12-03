@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Satelliten — Vollbildkarte im Hintergrund, Inhalt als Ebene darüber.
+   Die Karte zeichnet satelliten.js auf das Canvas; die Ebene lässt Klicks
+   durch, nur Karten und Schaltflächen fangen sie ab.
+   ========================================================================== */
+
+.sat-map {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.sat {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100svh;
+  padding-bottom: var(--space-200);
+  pointer-events: none;
+}
+
+/* Nur für Screenreader: Überschrift und Status. */
+.sat__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Unten ein schmaler Streifen, damit die Karte darüber frei bleibt. */
+.sat__dock {
+  position: sticky;
+  bottom: var(--space-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.sat-list {
+  order: 1;
+}
+
+.sat-detail {
+  order: 2;
+}
+
+/* Karte mit den Werten des gewählten Satelliten. */
+.sat-detail {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-400);
+  padding: var(--space-200) var(--space-300);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2xl);
+  background: var(--page-deep);
+  pointer-events: auto;
+}
+
+.sat-detail__name {
+  margin-top: var(--space-25);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+}
+
+.sat-facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-200);
+  margin: 0;
+}
+
+.sat-facts dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.sat-facts dd {
+  margin: var(--space-25) 0 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Auswahl: eine Schaltfläche je Satellit. */
+.sat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-75);
+  pointer-events: auto;
+}
+
+.sat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-75);
+  min-height: 44px;
+  padding: var(--space-75) var(--space-100);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--page-deep);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-color) var(--ease),
+    background-color var(--dur-color) var(--ease),
+    color var(--dur-color) var(--ease);
+}
+
+.sat-chip:hover {
+  border-color: var(--paper);
+}
+
+.sat-chip[aria-pressed="true"] {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Punkt: der Satellit steht gerade über dem Horizont von Lindau. */
+.sat-chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+}
+
+.sat-chip[data-up="true"]::before {
+  background: currentColor;
+}
+
+@media (max-width: 860px) {
+  .sat-detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-200);
+  }
+
+  .sat-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

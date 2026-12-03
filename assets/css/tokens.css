@@ -3,6 +3,16 @@
    Farben, Schriftgrößen (Tailwind-Skala), Abstände, Radien und Bewegung.
    ========================================================================== */
 
+/* Titelschrift: Archivo als lokale Variable Font (Breite 62–125, Gewicht 100–900). */
+@font-face {
+  font-family: "ArchivoTitle";
+  src: url("../Archivo-VariableFont_wdth,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Farbe: Dunkelrot ist die Fläche, Papier die Schrift und die Kalenderfläche. */
   --page: #56070c;

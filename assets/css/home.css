@@ -26,13 +26,31 @@
 /* Die Zeilen sind im HTML umbrochen; die Überschrift darf über ihre Spalte
    hinaus in den freien Raum links vom Antennenmast laufen. */
 .hero h1 {
+  position: relative;
+  z-index: 1;
   width: max-content;
   max-width: none;
   font-size: var(--text-7xl);
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1;
   text-transform: uppercase;
   color: var(--paper);
+}
+
+/* Die Überschrift liegt über der Antenne. site.js legt eine Kopie der Striche
+   in Hintergrundfarbe als Bild hinter die Schrift und schneidet sie auf die
+   Buchstaben zu: Wo ein Strich unter einem Buchstaben liegt, bleibt er in
+   Hintergrundfarbe sichtbar, ohne die Schrift zu durchtrennen. */
+.hero h1.is-overlaid {
+  background-color: var(--paper);
+  background-image: var(--antenna-strokes);
+  background-repeat: no-repeat;
+  background-position: var(--antenna-x) var(--antenna-y);
+  background-size: var(--antenna-w) var(--antenna-h);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero .lead {
@@ -116,7 +134,7 @@
 
 /* --------------------------------------------------------------------------
    Die zwei Projekte: farblich getrennt wie im Kalender.
-   Projekt 1 auf Lavendel, Projekt 2 auf dunklem Blau.
+   Projekt 1 auf Papier, Projekt 2 auf Dunkelrot.
    -------------------------------------------------------------------------- */
 
 .projects {
@@ -146,7 +164,7 @@
 }
 
 .project--lorawan {
-  background: var(--lavender);
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -157,6 +175,11 @@
 
 .project--funk:hover {
   border-color: var(--paper);
+}
+
+/* Das Hochformat-Foto wird so beschnitten, dass die Gesichter im Bild bleiben. */
+.project--lorawan .project__img {
+  object-position: 50% 40%;
 }
 
 .project__no {
@@ -181,7 +204,7 @@
 }
 
 .project__no b span {
-  color: var(--lavender);
+  color: var(--paper);
 }
 
 .project--funk .project__no b span {
@@ -196,12 +219,18 @@
 
 .project p {
   margin-top: var(--space-200);
+  margin-bottom: var(--space-300);
 }
 
-.project .bullets {
-  margin-block: var(--space-300) var(--space-400);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
+/* Bild oben; Innenabstand 32 übersteigt den Kartenradius 24, daher kleiner Radius 8. */
+.project__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  margin-bottom: var(--space-300);
+  border-radius: var(--radius-lg);
+  object-fit: cover;
 }
 
 .project__more {

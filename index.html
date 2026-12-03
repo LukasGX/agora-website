@@ -55,6 +55,7 @@
 					<a href="index.html" aria-current="page">Start</a>
 					<a href="lorawan.html">LoRaWAN</a>
 					<a href="funkstation.html">Funkstation</a>
+					<a href="satelliten.html">Satelliten</a>
 					<a href="ueber-uns.html">Über uns</a>
 					<a href="kalender.html">Kalender</a>
 					<a
@@ -84,7 +85,8 @@
 					<p class="lead">
 						Wir bauen ein LoRaWAN Gateway System, das Umweltdaten
 						aus Lindau ins Netz bringt, und eine Funkstation, die
-						Signale aus aller Welt empfängt.
+						Verbindung zu einer Forschungsstation am Nordpol und zur
+						Internationalen Raumstation ISS aufnehmen soll.
 					</p>
 					<div class="btn-row">
 						<a class="btn btn--solid" href="#projekte"
@@ -160,35 +162,28 @@
 							<p class="lead">
 								Beide Projekte arbeiten mit Funk, aber mit
 								verschiedenen Aufgaben. Das eine überträgt
-								Messwerte, das andere Sprache und Signale.
+								Messwerte, das andere Funksignale und
+								Verbindungen zu Forschungsstationen.
 							</p>
 
 							<div class="projects">
 								<a
 									class="project project--lorawan"
 									href="lorawan.html">
+									<img
+										class="project__img"
+										src="assets/img/lorawan.jpg"
+										width="1836"
+										height="4080"
+										loading="lazy"
+										decoding="async"
+										alt="Drei Schüler des Seminars arbeiten im Physikraum an einem Laptop." />
 									<span class="project__no"
 										><b><span>1</span></b
 										>Projekt 1 · Smart City</span
 									>
 									<h3>LoRaWAN Gateway System</h3>
-									<p>
-										Sensoren messen Wasser, Luft und Wetter.
-										Gateways in ganz Lindau empfangen die
-										Werte per Funk und leitet sie ins
-										Internet.
-									</p>
-									<ul class="bullets">
-										<li>
-											Sensoren für See, Luft, Licht und
-											Lärm
-										</li>
-										<li>
-											Gateways für The Things Network in
-											der ganzen Stadt
-										</li>
-										<li>Messwerte offen im Web</li>
-									</ul>
+									<p>Sensoren und Gateways messen Umweltdaten in Lindau.</p>
 									<span class="project__more"
 										>Zum LoRaWAN Projekt
 										<svg
@@ -203,29 +198,20 @@
 								<a
 									class="project project--funk"
 									href="funkstation.html">
+									<img
+										class="project__img"
+										src="assets/img/funk.jpg"
+										width="4080"
+										height="1836"
+										loading="lazy"
+										decoding="async"
+										alt="Schülerinnen und Schüler des Seminars diskutieren gemeinsam mit ihrem Lehrer an einem Tisch im Physikraum." />
 									<span class="project__no"
 										><b><span>2</span></b
 										>Projekt 2 · Funk</span
 									>
 									<h3>Funkstation</h3>
-									<p>
-										Funkgeräte und Antennen auf dem
-										Schulgelände. Mit ihnen empfangen und
-										senden wir Signale weit über Lindau
-										hinaus.
-									</p>
-									<ul class="bullets">
-										<li>
-											Funkgeräte und Antennen an der
-											Schule
-										</li>
-										<li>
-											WebSDR: Funk im Browser mithören
-										</li>
-										<li>
-											Funkkontakte zu Forschungsstationen
-										</li>
-									</ul>
+									<p>Funkverbindungen zum Nordpol und zur ISS.</p>
 									<span class="project__more"
 										>Zur Funkstation
 										<svg
@@ -253,22 +239,23 @@
 									<li>
 										<strong>Messen</strong
 										><span
-											>Sensoren erfassen Werte an See und
-											Stadt.</span
+											>Sensoren erfassen Feinstaub, CO₂,
+											Temperatur, Luftfeuchtigkeit,
+											Wasserstand, Licht und Lärm.</span
 										>
 									</li>
 									<li>
 										<strong>Funken</strong
 										><span
-											>Gateways in der ganzen Stadt
-											empfangen sie per LoRaWAN.</span
+											>Gateways in der Stadt empfangen die
+											Daten per LoRaWAN.</span
 										>
 									</li>
 									<li>
-										<strong>Zeigen</strong
+										<strong>Verarbeiten</strong
 										><span
-											>Ein Webserver macht die Werte für
-											alle sichtbar.</span
+											>Unser ChirpStack-Server bei Hetzner
+											nimmt die Daten an.</span
 										>
 									</li>
 								</ol>
@@ -278,24 +265,25 @@
 								<p class="label">Projekt 2 · Funkstation</p>
 								<ol class="steps">
 									<li>
-										<strong>Aufbauen</strong
+										<strong>Bauen</strong
 										><span
-											>Funkgeräte und Antennen auf dem
-											Schulgelände.</span
+											>Transceiver, Antennen und wetterfeste
+											Gehäuse entstehen im Seminar.</span
 										>
 									</li>
 									<li>
-										<strong>Empfangen</strong
+										<strong>Testen</strong
 										><span
-											>Das WebSDR bringt den Empfang in
-											den Browser.</span
+											>Satellitenverfolgung und Feldtests
+											mit Antennen und Transceivern.</span
 										>
 									</li>
 									<li>
 										<strong>Kontakt aufnehmen</strong
 										><span
-											>Funkverbindungen zu
-											Forschungsstationen.</span
+											>Funkverbindungen zu einer
+											Forschungsstation am Nordpol und zur
+											ISS.</span
 										>
 									</li>
 								</ol>
@@ -369,9 +357,10 @@
 									<p>
 										The Things Network ist ein
 										gemeinschaftlich betriebenes Netz aus
-										LoRaWAN Gateways. Es leitet die Daten
-										der Sensoren ins Internet weiter. Unsere
-										Gateways werden ein Teil davon.
+										LoRaWAN-Gateways. Es leitet Sensordaten
+										ins Internet weiter. Unsere Gateways sollen
+										als Ausbaustufe ebenfalls Teil davon
+										werden.
 									</p>
 								</details>
 								<details>
@@ -385,15 +374,17 @@
 										</svg>
 									</summary>
 									<p>
-										Wasserstand und Wasserparameter des
-										Bodensees, Luftqualität, Temperatur und
-										Luftfeuchtigkeit, Helligkeit und
-										Geräuschpegel.
+										Feinstaub und CO₂ (Luftqualität),
+										Lufttemperatur und Luftfeuchtigkeit,
+										Wasserstand, Helligkeit und Geräuschpegel.
+										Der Wasserstand wird an Ufer- und
+										Flussstationen gemessen. Sensoren auf
+										Seezeichen sind nicht erlaubt.
 									</p>
 								</details>
 								<details>
 									<summary>
-										Was ist ein WebSDR?<svg
+										Was ist MeshCore?<svg
 											class="icon"
 											viewBox="0 0 256 256"
 											aria-hidden="true">
@@ -402,10 +393,10 @@
 										</svg>
 									</summary>
 									<p>
-										Ein WebSDR ist eine Empfangsstation, die
-										man über den Browser bedient. Damit kann
-										jede und jeder Funkstationen mithören,
-										ohne selbst ein Funkgerät zu besitzen.
+										MeshCore ist ein Funknetz, in dem Funkknoten
+										Nachrichten gegenseitig weiterreichen. Unsere
+										Repeater werden mit Solarstrom betrieben und
+										arbeiten damit ohne Stromnetz.
 									</p>
 								</details>
 								<details>
@@ -420,10 +411,11 @@
 										</svg>
 									</summary>
 									<p>
-										Ja, das ist das Ziel. Über The Things
-										Network können auch andere Menschen,
-										Schulen und Organisationen in der Region
-										ihre Sensoren anbinden.
+										Das ist geplant, aber noch nicht umgesetzt.
+										Über The Things Network sollen auch
+										Menschen, Schulen und Organisationen in der
+										Region ihre Sensoren anbinden können, sobald
+										die Weiterleitung eingerichtet ist.
 									</p>
 								</details>
 								<details>
@@ -437,12 +429,15 @@
 										</svg>
 									</summary>
 									<p>
-										Wir bauen im Schuljahr 2026/27 Schritt
-										für Schritt. Was umgesetzt wird, hängt
-										vom Projektverlauf, der technischen
-										Machbarkeit und der Finanzierung ab. Die
-										nächsten Termine stehen im
-										Projektkalender.
+										Wir bauen im Schuljahr 2026/27 Schritt für
+										Schritt. Feste Termine sind der Vortrag beim
+										Rotary Club Lindau-Westallgäu am 12. Januar
+										2027 und der Regionalwettbewerb
+										<em>Jugend forscht</em> am 25. und 26. Februar 2027
+										in Augsburg. Was umgesetzt wird, hängt vom
+										Projektverlauf, der technischen Machbarkeit
+										und der Finanzierung ab. Alle Termine stehen
+										im Projektkalender.
 									</p>
 								</details>
 								<details>
@@ -457,10 +452,13 @@
 										</svg>
 									</summary>
 									<p>
-										Wir freuen uns über Ausrüstung,
-										Fachwissen und Menschen, die den Betrieb
-										mittragen. Schreiben Sie an das
-										Sekretariat des Bodensee-Gymnasiums.
+										Wir freuen uns über Sachspenden, Fachwissen
+										und Menschen, die den Betrieb mittragen.
+										Geldspenden laufen über den Förderverein der
+										Schule bei der Sparkasse Schwaben-Bodensee
+										mit dem Verwendungszweck „P-Seminar Funk“.
+										Anfragen richten Sie bitte an das Sekretariat
+										des Bodensee-Gymnasiums.
 									</p>
 								</details>
 							</div>
@@ -523,6 +521,7 @@
 							<a href="lorawan.html">LoRaWAN Gateway System</a>
 						</li>
 						<li><a href="funkstation.html">Funkstation</a></li>
+						<li><a href="satelliten.html">Satelliten</a></li>
 						<li><a href="ueber-uns.html">Über uns</a></li>
 						<li><a href="kalender.html">Kalender</a></li>
 					</ul>

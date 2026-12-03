@@ -137,8 +137,54 @@
     });
   }
 
+  /* Kopie der Antennenstriche in Hintergrundfarbe als Hintergrundbild der
+     Überschrift. Mit background-clip: text erscheint sie nur innerhalb der Buchstaben. */
+  const initHeroStrokes = () => {
+    const heading = document.querySelector(".hero h1");
+    const svg = document.querySelector(".hero__antenna svg");
+    if (!heading || !svg) return;
+
+    const pageColor = getComputedStyle(document.documentElement).getPropertyValue("--page").trim();
+    let queued = false;
+
+    const paint = () => {
+      queued = false;
+      const svgBox = svg.getBoundingClientRect();
+      if (svgBox.width === 0) {
+        heading.classList.remove("is-overlaid");
+        return;
+      }
+
+      const clone = svg.cloneNode(true);
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", svgBox.width);
+      clone.setAttribute("height", svgBox.height);
+      clone.setAttribute("color", pageColor);
+      const image = new XMLSerializer().serializeToString(clone);
+
+      const headingBox = heading.getBoundingClientRect();
+      heading.style.setProperty("--antenna-strokes", `url("data:image/svg+xml,${encodeURIComponent(image)}")`);
+      heading.style.setProperty("--antenna-x", `${svgBox.left - headingBox.left}px`);
+      heading.style.setProperty("--antenna-y", `${svgBox.top - headingBox.top}px`);
+      heading.style.setProperty("--antenna-w", `${svgBox.width}px`);
+      heading.style.setProperty("--antenna-h", `${svgBox.height}px`);
+      heading.classList.add("is-overlaid");
+    };
+
+    const requestPaint = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(paint);
+    };
+
+    window.addEventListener("resize", requestPaint);
+    if (document.fonts) document.fonts.ready.then(requestPaint);
+    paint();
+  };
+
   initNav();
   initHeader();
   initReveals();
   initScroll();
+  initHeroStrokes();
 })();
