@@ -12,6 +12,8 @@
   const css = (name) => style.getPropertyValue(name).trim();
   const colors = {
     paper: css("--paper"),
+    page: css("--page"),
+    pageDeep: css("--page-deep"),
     line: css("--line"),
     soft: css("--line-soft"),
   };
@@ -62,6 +64,8 @@
   let sats = [];
   let selected = null;
   let hits = [];
+  let mouse = null;
+  let hover = null;
   let view = { x0: 0, y0: 0, scale: 1, width: 0, height: 0 };
 
   /* ---------- Daten ---------- */
@@ -193,7 +197,7 @@
     for (let t = -period * 0.25; t <= period; t += step) {
       const state = stateAt(sat, new Date(now.getTime() + t));
       if (!state) continue;
-      (t <= 0 ? past : future).push({ lat: state.lat, lon: state.lon });
+      (t <= 0 ? past : future).push({ lat: state.lat, lon: state.lon, time: now.getTime() + t });
     }
     /* Die Teile berühren sich, damit zwischen gestrichelt und durchgezogen keine Lücke entsteht. */
     if (past.length && future.length) past.push(future[0]);
@@ -289,6 +293,83 @@
     ctx.fillText("LINDAU", x + 12, y - 12);
   };
 
+  /* Nächster Punkt der Bahn unter dem Mauszeiger. Zwischen zwei Stützpunkten wird die Zeit linear
+     interpoliert. Nur der Teil vor dem Satelliten liegt in der Zukunft. */
+  const findHover = (past, future, now) => {
+    if (!mouse) return null;
+    let best = null;
+    let bestDistance = 14;
+    [past, future].forEach((points) => {
+      for (let i = 0; i + 1 < points.length; i++) {
+        const a = points[i];
+        const b = points[i + 1];
+        if (Math.abs(a.lon - b.lon) > 180) continue;
+        const [ax, ay] = project(a.lat, a.lon);
+        const [bx, by] = project(b.lat, b.lon);
+        const dx = bx - ax;
+        const dy = by - ay;
+        const length = dx * dx + dy * dy;
+        const u = length ? Math.min(Math.max(((mouse.x - ax) * dx + (mouse.y - ay) * dy) / length, 0), 1) : 0;
+        const x = ax + u * dx;
+        const y = ay + u * dy;
+        const distance = Math.hypot(mouse.x - x, mouse.y - y);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = { x, y, time: a.time + u * (b.time - a.time), isPast: points === past };
+        }
+      }
+    });
+    if (best) best.delta = best.time - now.getTime();
+    return best;
+  };
+
+  const relative = (delta) => {
+    const seconds = Math.round(Math.abs(delta) / 1000);
+    const text = seconds < 90 ? `${seconds} s` : `${Math.round(seconds / 60)} min`;
+    return delta >= 0 ? `in ${text}` : `vor ${text}`;
+  };
+
+  const drawHover = () => {
+    if (!hover) return;
+    const clock = new Date(hover.time).toLocaleTimeString("de-DE", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+    });
+    const lines = [hover.isPast ? `war hier um ${clock}` : `hier um ${clock}`, relative(hover.delta)];
+
+    ctx.setLineDash([]);
+    ctx.fillStyle = colors.paper;
+    ctx.strokeStyle = colors.page;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(hover.x, hover.y, 5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fill();
+
+    ctx.font = '500 12px "IBM Plex Mono", monospace';
+    ctx.textBaseline = "middle";
+    const padding = 8;
+    const lineHeight = 16;
+    const width = Math.max(...lines.map((line) => ctx.measureText(line).width)) + padding * 2;
+    const height = lines.length * lineHeight + padding * 2;
+    /* Beschriftung rechts oberhalb, am Rand auf die andere Seite. */
+    const left = hover.x + 14 + width > view.width ? hover.x - 14 - width : hover.x + 14;
+    const top = hover.y - 14 - height < 0 ? hover.y + 14 : hover.y - 14 - height;
+
+    ctx.fillStyle = colors.pageDeep;
+    ctx.strokeStyle = colors.line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(left, top, width, height, 8);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = colors.paper;
+    lines.forEach((line, i) => {
+      ctx.fillText(line, left + padding, top + padding + lineHeight * i + lineHeight / 2);
+    });
+  };
+
   const draw = () => {
     ctx.clearRect(0, 0, view.width, view.height);
     drawGrid();
@@ -306,10 +387,12 @@
     const ordered = [...live.filter((sat) => sat !== selected), ...live.filter((sat) => sat === selected)];
 
     /* Nur der gewählte Satellit zeigt seine Bahn. */
+    hover = null;
     if (selected && selected.state) {
       const { past, future } = track(selected, now);
       stroke(past, colors.paper, 2, [4, 6]);
       stroke(future, colors.paper, 2.5);
+      hover = findHover(past, future, now);
       ctx.globalAlpha = 0.55;
       stroke(footprint(selected.state), colors.paper, 1.5, [2, 5]);
       ctx.globalAlpha = 1;
@@ -336,6 +419,9 @@
       }
       ctx.fillText(sat.label, x + (isSelected ? 16 : 10), y);
     });
+
+    drawHover();
+    canvas.style.cursor = hover ? "pointer" : "crosshair";
   };
 
   /* ---------- Anzeige ---------- */
@@ -403,6 +489,22 @@
     };
     draw();
   };
+
+  let hoverQueued = false;
+  canvas.addEventListener("pointermove", (event) => {
+    mouse = { x: event.clientX, y: event.clientY };
+    if (hoverQueued) return;
+    hoverQueued = true;
+    window.requestAnimationFrame(() => {
+      hoverQueued = false;
+      draw();
+    });
+  });
+  canvas.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    mouse = null;
+    draw();
+  });
 
   canvas.addEventListener("click", (event) => {
     const x = event.clientX;
