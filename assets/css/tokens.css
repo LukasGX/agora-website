@@ -4,24 +4,24 @@
    ========================================================================== */
 
 :root {
-  /* Farbe: Blau ist die Fläche, Papier die Schrift, Gelb nur der Akzent. */
-  --blue: #1226c9;
-  --blue-deep: #0c1a96;
-  --blue-light: #2f45e0;
-  --paper: #f2f0e7;
-  --paper-dim: #e4e1d5;
+  /* Farbe: Dunkelrot ist die Fläche, Papier die Schrift und die Kalenderfläche. */
+  --page: #56070c;
+  --page-deep: #3f0509;
+  --page-light: #6e0b12;
+  --paper: #dfcfc0;
+  --paper-dim: #d2c0b0;
   --ink: #0a0a0b;
-  --muted: #5e5d57;
+  --muted: #504a44;
   --signal: #e9ff00;
   --lavender: #cfd8ff;
   --danger: #c4281c;
 
   --text: var(--paper);
-  --text-soft: rgba(242, 240, 231, 0.84);
-  --text-muted: rgba(242, 240, 231, 0.3);
-  --line: rgba(242, 240, 231, 0.3);
-  --line-soft: rgba(242, 240, 231, 0.16);
-  --header-bg: #ffffff;
+  --text-soft: rgba(223, 207, 192, 0.84);
+  --text-muted: rgba(223, 207, 192, 0.3);
+  --line: rgba(223, 207, 192, 0.3);
+  --line-soft: rgba(223, 207, 192, 0.16);
+  --header-bg: var(--paper);
   --header-text: #2e2e2e;
   --header-active: #000000;
   --header-hover: rgba(0, 0, 0, 0.06);
@@ -42,6 +42,7 @@
   --text-4xl: 36px;
   --text-5xl: 48px;
   --text-6xl: 60px;
+  --text-7xl: 72px;
 
   --leading-xs: 16px;
   --leading-sm: 20px;

@@ -3,14 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1226c9" />
+    <meta name="theme-color" content="#56070c" />
     <meta
       name="description"
       content="Datenschutzerklärung der Projektseite Funkstation &amp; Smart City Lindau: keine Cookies, kein Tracking, Hosting bei GitHub Pages, Projektkalender, Teamfoto."
     />
     <title>Datenschutz — Funkstation &amp; Smart City Lindau</title>
-    <link rel="icon" type="image/svg+xml" href="logoblue.svg" />
-    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/content.css" />
@@ -22,29 +24,30 @@
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="index.html">
-          <img class="brand__mark" src="assets/img/logo.svg" width="32" height="32" alt="" />
+          <img class="brand__mark" src="assets/img/logo.svg" width="36" height="36" alt="" />
           <span>Funkstation &amp; Smart City Lindau</span>
         </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
-          <span></span><span></span>
-        </button>
         <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
           <a href="index.html">Start</a>
           <a href="lorawan.html">LoRaWAN</a>
           <a href="funkstation.html">Funkstation</a>
           <a href="ueber-uns.html">Über uns</a>
           <a href="kalender.html">Kalender</a>
+          <a class="site-nav__contact" href="mailto:mail@bodensee-gymnasium.de">Kontakt</a>
         </nav>
+        <a class="header-cta" href="mailto:mail@bodensee-gymnasium.de">Kontakt</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+          <span></span><span></span>
+        </button>
       </div>
     </header>
 
     <main id="main" class="shell">
       <header class="page-head">
-        <p class="label">Rechtliches</p>
         <h1>Datenschutz</h1>
         <p class="lead">
-          Diese Seiten setzen keine Cookies, binden keine Dienste Dritter ein und messen nicht, wer sie besucht.
-          Hier steht, welche Daten trotzdem anfallen: beim Abruf, im Projektkalender und auf dem Teamfoto.
+          Diese Seiten setzen keine Cookies und messen nicht, wer sie besucht. Hier steht, welche Daten trotzdem
+          anfallen: beim Abruf, durch die Schriften von Google Fonts, im Projektkalender und auf dem Teamfoto.
         </p>
       </header>
 
@@ -86,6 +89,23 @@
             <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
               >Datenschutzerklärung von GitHub</a
             >
+          </p>
+        </section>
+
+        <section aria-labelledby="fonts">
+          <h2 id="fonts">Schriften (Google Fonts)</h2>
+          <p>
+            Die Schriften Archivo und IBM Plex Mono laden wir von Google Fonts, einem Dienst der Google Ireland
+            Limited, Gordon House, Barrow Street, Dublin 4, Irland. Beim Aufruf einer Seite stellt Ihr Browser
+            dafür eine Verbindung zu Servern von Google her. Google erhält dabei Ihre IP-Adresse und die
+            Information, welche Seite die Schriften angefordert hat. Eine Übermittlung an die Google LLC in den
+            USA ist möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO).
+          </p>
+          <p>
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. e DSGVO in Verbindung mit Art. 4 Abs. 1 BayDSG.
+          </p>
+          <p>
+            <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>
           </p>
         </section>
 
@@ -140,8 +160,8 @@
               <dd>Keine, auch keine Werbung</dd>
             </div>
             <div>
-              <dt>Schriften und Icons</dt>
-              <dd>Liegen auf unserem Server, keine Verbindung zu Google Fonts oder anderen Anbietern</dd>
+              <dt>Icons</dt>
+              <dd>Liegen direkt in den Seiten, keine Verbindung zu anderen Anbietern</dd>
             </div>
           </dl>
         </section>

@@ -5,7 +5,7 @@
 
 :root {
   /* Abstand der Leitung zur rechten Kante. Rechts davon stehen die Rubriken. */
-  --gutter: 220px;
+  --gutter: 160px;
 }
 
 /* --------------------------------------------------------------------------
@@ -18,7 +18,6 @@
 
 .page-head h1 {
   max-width: var(--measure-hero);
-  margin-top: var(--space-200);
 }
 
 .page-head .lead,
@@ -221,7 +220,7 @@
   margin-bottom: var(--space-200);
   border-radius: var(--radius-full);
   background: var(--paper);
-  color: var(--blue);
+  color: var(--page);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 600;
@@ -253,7 +252,7 @@
 .card {
   padding: var(--space-300);
   border-radius: var(--radius-2xl);
-  background: var(--blue-deep);
+  background: var(--page-deep);
 }
 
 .card h3 {
@@ -270,24 +269,12 @@
 
 /* Hinweis: Einschränkungen und Vorbehalte. */
 .notice {
-  display: flex;
-  gap: var(--space-100);
   max-width: var(--measure);
   padding: var(--space-200) var(--space-300);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
-}
-
-.notice::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: var(--radius-full);
-  background: var(--paper);
 }
 
 .bullets {

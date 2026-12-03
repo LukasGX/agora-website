@@ -1,6 +1,6 @@
 # Gestaltung
 
-Ruhiges Blau als Fläche, Papierweiß als Schrift, Gelb als kleiner Akzent. Flache Flächen ohne
+Dunkelrot als Fläche, warmes Papier als Schrift und Kalenderfläche. Flache Flächen ohne
 Verläufe, abgerundete Ecken nach der Tailwind-Skala, eine einzige Bewegungskurve.
 
 Die Regeln folgen dem Skill `.claude/skills/landing-page-design`. Abweichungen sind bewusst
@@ -11,18 +11,19 @@ und unten markiert. Alle Werte stehen als Custom Properties in
 
 | Token | Wert | Verwendung |
 |---|---|---|
-| `--blue` | `#1226c9` | Seitenhintergrund, Funkstation-Termine |
-| `--blue-deep` | `#0c1a96` | Karten, Projekt 2, Fußzeile |
-| `--paper` | `#f2f0e7` | Schrift auf Blau, Kalenderfläche, Hauptbutton |
+| `--page` | `#56070c` | Seitenhintergrund, Funkstation-Termine |
+| `--page-deep` | `#3f0509` | Karten, Projekt 2, Fußzeile |
+| `--page-light` | `#6e0b12` | Hover auf dunklen Flächen |
+| `--paper` | `#dfcfc0` | Schrift auf Rot, Kalenderfläche, Hauptbutton |
 | `--ink` | `#0a0a0b` | Schrift auf Papier und Lavendel, ausgewählter Tag |
-| `--signal` | `#e9ff00` | Knoten auf der Leitung, Schrittnummern, Hinweise, Workshop-Termine |
 | `--lavender` | `#cfd8ff` | Projekt 1 (LoRaWAN), LoRaWAN-Termine |
+| `--signal` | `#e9ff00` | Nur noch Workshop-Termine im Kalender |
+| `--header-bg` | `#ffffff` | Navigation; Text `#2e2e2e`, aktiver Link `#000000` fett |
 
-Projekt 1 ist überall Lavendel, Projekt 2 dunkles Blau, auf der Startseite wie im Kalender.
-Gelb ist nie Textfarbe auf Papier und nie eine große Fläche.
+Projekt 1 ist überall Lavendel, Projekt 2 dunkles Rot, auf der Startseite wie im Kalender.
 
-**Abweichung:** Der Skill sieht dunkle Neutraltöne als Hintergrund vor. Das Blau bleibt, weil es
-das Erkennungszeichen des Projekts ist.
+**Abweichung:** Der Skill sieht dunkle Neutraltöne als Hintergrund vor. Die Seite nutzt auf Wunsch
+Dunkelrot.
 
 ## Schrift
 
@@ -76,6 +77,6 @@ Icons kommen aus Phosphor und stehen als Inline-SVG im HTML.
 
 ## Kalender
 
-Papierfläche mit 16 px Radius auf Blau. Die Kategorie eines Termins ist seine Füllfarbe:
-LoRaWAN Lavendel, Funkstation Blau, Workshops Gelb, Meilensteine Schwarz. Kalenderwochen stehen
+Papierfläche mit 16 px Radius auf Rot. Die Kategorie eines Termins ist seine Füllfarbe:
+LoRaWAN Lavendel, Funkstation Rot, Workshops Gelb, Meilensteine Schwarz. Kalenderwochen stehen
 in einer eigenen Spalte links. Unter 720 px ersetzt eine Terminliste das Monatsraster.

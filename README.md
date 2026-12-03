@@ -68,7 +68,6 @@ assets/css/home.css       Hero und Projektkacheln der Startseite
 assets/css/kalender.css   Kalender
 assets/js/site.js         Mobiles Menü, mitwachsende Leitung
 assets/js/kalender.js     Kalenderlogik
-assets/fonts/             Archivo und IBM Plex Mono, lokal ausgeliefert
 assets/img/team.jpg       Teamfoto (ohne Metadaten)
 server.py                 Statischer Server und Kalender-API
 ```

@@ -4,11 +4,11 @@
    ========================================================================== */
 
 :root {
-  --rule: #d3d0c4;
+  --rule: #c4b1a0;
 
   /* Füllfarben der vier Kategorien. */
   --cat-sensor: var(--lavender);
-  --cat-funk: var(--blue);
+  --cat-funk: var(--page);
   --cat-workshop: var(--signal);
   --cat-milestone: var(--ink);
 }
@@ -32,7 +32,6 @@
 }
 
 .cal-head h1 {
-  margin-top: var(--space-75);
   font-size: var(--text-5xl);
   line-height: 1;
 }
@@ -146,7 +145,7 @@
   border-right: 1px solid var(--rule);
   background: var(--paper-dim);
   font-size: var(--text-lg);
-  color: var(--blue);
+  color: var(--page);
 }
 
 .day {
@@ -169,7 +168,7 @@
 }
 
 .day:focus-visible {
-  outline-color: var(--blue);
+  outline-color: var(--page);
   outline-offset: -3px;
 }
 
@@ -194,7 +193,7 @@
 }
 
 .day.is-today .day-num {
-  background: var(--blue);
+  background: var(--page);
   color: var(--paper);
 }
 
@@ -538,7 +537,7 @@
   padding: var(--space-100) var(--space-200);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background: var(--blue-deep);
+  background: var(--page-deep);
   font-size: var(--text-sm);
 }
 
@@ -711,7 +710,7 @@
 
 .field :focus-visible,
 .event-dialog .btn:focus-visible {
-  outline-color: var(--blue);
+  outline-color: var(--page);
 }
 
 .dialog-note,
@@ -743,8 +742,8 @@
 }
 
 .event-dialog .btn--primary {
-  border-color: var(--blue);
-  background: var(--blue);
+  border-color: var(--page);
+  background: var(--page);
   color: var(--paper);
 }
 
