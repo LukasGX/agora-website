@@ -3,6 +3,32 @@
    Bahndaten (TLE) lädt der Browser direkt von Celestrak, ersatzweise nur die ISS von
    wheretheiss.at, zuletzt aus assets/data/tle-snapshot.txt. Die Positionen rechnet satellite.js. */
 (() => {
+  /* Die Kopfleiste ist ausgeblendet und kommt, sobald der Zeiger an den oberen Rand wandert.
+     Sie verschwindet wieder, wenn er sich deutlich davon entfernt. Ohne Maus bleibt sie sichtbar (CSS). */
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const REVEAL_ZONE = 40;
+    const HIDE_MARGIN = 24;
+    const setPeek = (peek) => header.classList.toggle("is-peek", peek);
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      if (event.clientY <= REVEAL_ZONE) {
+        setPeek(true);
+      } else if (
+        event.clientY > header.getBoundingClientRect().bottom + HIDE_MARGIN &&
+        !header.contains(document.activeElement) &&
+        !document.body.classList.contains("nav-open")
+      ) {
+        setPeek(false);
+      }
+    });
+    header.addEventListener("focusin", () => setPeek(true));
+    header.addEventListener("focusout", (event) => {
+      if (!header.contains(event.relatedTarget)) setPeek(false);
+    });
+  }
+
   const canvas = document.getElementById("sat-map");
   if (!canvas || !window.satellite) return;
   const ctx = canvas.getContext("2d");
@@ -45,6 +71,16 @@
   const SNAPSHOT_URL = "assets/data/tle-snapshot.txt";
   const CACHE_KEY = "sat-tle-v1";
   const CACHE_TTL = 2 * 60 * 60 * 1000;
+
+  /* Symbole auf der Karte: eine SVG Datei für die ISS, eine für alle anderen Satelliten. */
+  const loadIcon = (src) => {
+    const image = new Image();
+    image.addEventListener("load", () => draw());
+    image.src = src;
+    return image;
+  };
+  const icons = { satellite: loadIcon("assets/img/satellite.svg"), iss: loadIcon("assets/img/iss.svg") };
+  const ISS_ID = 25544;
 
   const els = {
     list: document.getElementById("sat-list"),
@@ -407,17 +443,30 @@
 
       ctx.setLineDash([]);
       ctx.fillStyle = colors.paper;
-      ctx.strokeStyle = colors.paper;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(x, y, isSelected ? 6 : 4, 0, Math.PI * 2);
-      ctx.fill();
-      if (isSelected) {
+
+      /* Nur der gewählte Satellit bekommt ein Symbol, die anderen bleiben dezente Punkte. */
+      if (!isSelected) {
+        ctx.globalAlpha = 0.55;
         ctx.beginPath();
-        ctx.arc(x, y, 11, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText(sat.label, x + 9, y);
+        ctx.globalAlpha = 1;
+        return;
       }
-      ctx.fillText(sat.label, x + (isSelected ? 16 : 10), y);
+
+      const isIss = sat.id === ISS_ID;
+      const icon = isIss ? icons.iss : icons.satellite;
+      const width = isIss ? 64 : 40;
+      const height = isIss ? width * 0.75 : width;
+      if (icon.complete && icon.naturalWidth) {
+        ctx.drawImage(icon, x - width / 2, y - height / 2, width, height);
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillText(sat.label, x + width / 2 + 6, y);
     });
 
     drawHover();
