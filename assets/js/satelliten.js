@@ -50,17 +50,18 @@
   const rad = (deg) => (deg * Math.PI) / 180;
   const deg = (radians) => (radians * 180) / Math.PI;
 
-  /* Schlüssel = NORAD Nummer. Fehlt sie in den Daten, wird der Satellit übersprungen. */
+  /* Schlüssel = NORAD Nummer. Fehlt sie in den Daten, wird der Satellit übersprungen.
+     freq: Sendefrequenzen (Downlink) der aktiven Sender, Stand SatNOGS DB am 03.12.2026. */
   const WANTED = [
-    { id: 25544, label: "ISS" },
-    { id: 48274, label: "Tiangong" },
-    { id: 7530, label: "AO-07" },
-    { id: 24278, label: "FO-29" },
-    { id: 27607, label: "SO-50" },
-    { id: 39444, label: "AO-73" },
-    { id: 43017, label: "AO-91" },
-    { id: 43770, label: "AO-95" },
-    { id: 44909, label: "RS-44" },
+    { id: 25544, label: "ISS", freq: ["145,800 MHz FM", "437,800 MHz FM"] },
+    { id: 48274, label: "Tiangong", freq: ["145,825 MHz APRS", "437,550 MHz APRS"] },
+    { id: 7530, label: "AO-07", freq: ["145,925–145,975 MHz SSB/CW", "29,400–29,500 MHz SSB/CW"] },
+    { id: 24278, label: "FO-29", freq: ["435,800–435,900 MHz SSB/CW"] },
+    { id: 27607, label: "SO-50", freq: ["436,795 MHz FM"] },
+    { id: 39444, label: "AO-73", freq: ["145,950–145,970 MHz SSB/CW"] },
+    { id: 43017, label: "AO-91", freq: ["145,960 MHz FM"] },
+    { id: 43770, label: "AO-95", freq: ["145,920 MHz Telemetrie"] },
+    { id: 44909, label: "RS-44", freq: ["435,610–435,670 MHz SSB/CW"] },
   ];
 
   const LIVE_URLS = [
@@ -90,6 +91,7 @@
     pos: document.getElementById("sat-pos"),
     period: document.getElementById("sat-period"),
     lindau: document.getElementById("sat-lindau"),
+    freq: document.getElementById("sat-freq"),
     status: document.getElementById("sat-status"),
   };
 
@@ -480,6 +482,7 @@
     const state = selected.state;
     els.name.textContent = selected.label;
     els.period.textContent = `${number(selected.periodMin, 1)} min`;
+    els.freq.textContent = selected.freq.join("\n") || "–";
     if (!state) {
       [els.alt, els.speed, els.pos, els.lindau].forEach((el) => {
         el.textContent = "–";
@@ -591,11 +594,11 @@
 
   /* ---------- Start ---------- */
 
-  const makeSat = (id, label, tle) => {
+  const makeSat = (id, label, tle, freq = []) => {
     const lines = tle.map.get(id);
     if (!lines) return null;
     const satrec = satellite.twoline2satrec(lines[0], lines[1]);
-    return { id, label, satrec, periodMin: (2 * Math.PI) / satrec.no };
+    return { id, label, freq, satrec, periodMin: (2 * Math.PI) / satrec.no };
   };
 
   const init = async () => {
@@ -620,8 +623,8 @@
     }
 
     const now = new Date();
-    WANTED.forEach(({ id, label }) => {
-      const sat = makeSat(id, label, tle);
+    WANTED.forEach(({ id, label, freq }) => {
+      const sat = makeSat(id, label, tle, freq);
       if (!sat) return;
       /* Verglühte oder fehlerhafte Satelliten fallen hier heraus. */
       const state = stateAt(sat, now);

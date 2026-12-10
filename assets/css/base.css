@@ -508,20 +508,11 @@ h3 {
   transform: rotate(-45deg);
 }
 
-@media (max-width: 1080px) {
-  .brand span {
-    display: none;
-  }
-}
-
-@media (max-width: 860px) {
+/* Sieben Links plus Kontakt brauchen Platz: das Handymenü beginnt früh. */
+@media (max-width: 1240px) {
   .site-header__inner {
     display: grid;
     grid-template-columns: 1fr auto;
-  }
-
-  .brand span {
-    display: inline;
   }
 
   .header-cta {
@@ -604,6 +595,14 @@ h3 {
 
   .site-nav.is-open a:nth-child(6) {
     transition-delay: 300ms;
+  }
+
+  .site-nav.is-open a:nth-child(7) {
+    transition-delay: 360ms;
+  }
+
+  .site-nav.is-open a:nth-child(8) {
+    transition-delay: 420ms;
   }
 }
 

@@ -4,11 +4,12 @@
    ========================================================================== */
 
 :root {
-  --rule: #c4b1a0;
+  --cal-rule: var(--line-soft);
+  --cal-tint: rgba(223, 207, 192, 0.07);
 
   /* Füllfarben der vier Kategorien. */
   --cat-sensor: var(--lavender);
-  --cat-funk: var(--page);
+  --cat-funk: var(--page-light);
   --cat-workshop: var(--signal);
   --cat-milestone: var(--ink);
 }
@@ -17,29 +18,18 @@
    Kopf: Monat, Blättern, neuer Termin
    -------------------------------------------------------------------------- */
 
-/* Breite Seite: das Raster braucht mehr Platz als der Textsatz der anderen Seiten. */
-.page-wide {
-  --shell: 1560px;
-}
-
 .cal-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-300);
-  padding-block: var(--space-400) var(--space-300);
-}
-
-.cal-head h1 {
-  font-size: var(--text-5xl);
-  line-height: 1;
+  padding-block: var(--space-700) var(--space-400);
 }
 
 @media (max-width: 599px) {
-  .cal-head h1 {
-    font-size: var(--text-4xl);
-    line-height: var(--leading-4xl);
+  .cal-head {
+    padding-block: var(--space-600) var(--space-300);
   }
 }
 
@@ -82,7 +72,7 @@
 
 .cal-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-300);
   align-items: start;
 }
@@ -91,16 +81,17 @@
 .cal-panel {
   overflow: hidden;
   border-radius: var(--radius-2xl);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page-deep);
+  color: var(--paper);
 }
 
-/* Bleibt beim Scrollen im Bild, damit Tagesdetails neben dem Raster stehen. */
+/* Tagesdetails und nächste Termine stehen über der Legende. */
 .cal-rail {
-  position: sticky;
-  top: var(--space-300);
+  margin-bottom: var(--space-300);
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-300);
+  align-items: start;
 }
 
 /* --------------------------------------------------------------------------
@@ -110,13 +101,13 @@
 /* Alle sechs Wochen gleich hoch, auch wenn eine Woche mehr Termine hat. */
 .calendar-grid {
   display: grid;
-  grid-template-rows: auto repeat(6, minmax(140px, 1fr));
+  grid-template-rows: auto repeat(6, minmax(120px, 1fr));
 }
 
 .week-row {
   display: grid;
   grid-template-columns: 72px repeat(7, minmax(0, 1fr));
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--cal-rule);
 }
 
 .weekday,
@@ -135,17 +126,17 @@
 
 .weekday--kw,
 .weekday--weekend {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 /* Kalenderwoche: eigene Spalte, groß genug zum schnellen Ablesen. */
 .weeknum {
   display: grid;
   place-items: center;
-  border-right: 1px solid var(--rule);
-  background: var(--paper-dim);
+  border-right: 1px solid var(--cal-rule);
+  background: var(--cal-tint);
   font-size: var(--text-lg);
-  color: var(--page);
+  color: var(--text-soft);
 }
 
 .day {
@@ -154,7 +145,7 @@
   gap: var(--space-75);
   min-width: 0;
   padding: var(--space-75);
-  border-left: 1px solid var(--rule);
+  border-left: 1px solid var(--cal-rule);
   cursor: pointer;
   transition: background var(--dur-color) var(--ease);
 }
@@ -164,11 +155,11 @@
 }
 
 .day:hover {
-  background: var(--paper-dim);
+  background: var(--page-light);
 }
 
 .day:focus-visible {
-  outline-color: var(--page);
+  outline-color: var(--paper);
   outline-offset: -3px;
 }
 
@@ -184,22 +175,31 @@
 }
 
 .day.is-weekend {
-  background: var(--paper-dim);
+  background: var(--cal-tint);
+}
+
+.day.is-weekend:hover {
+  background: var(--page-light);
 }
 
 .day.is-outside .day-num {
   font-weight: 500;
-  color: var(--muted);
+  color: var(--text-muted);
+}
+
+.calendar-grid .week-row:last-child {
+  border-bottom: 0;
 }
 
 .day.is-today .day-num {
-  background: var(--page);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--page);
 }
 
-.day.is-selected {
-  background: var(--ink);
-  color: var(--paper);
+.day.is-selected,
+.day.is-selected:hover {
+  background: var(--page-light);
+  box-shadow: inset 0 0 0 2px var(--paper);
 }
 
 .day.is-selected .day-num {
@@ -207,7 +207,7 @@
 }
 
 .day.is-selected.is-today .day-num {
-  color: var(--paper);
+  color: var(--page);
 }
 
 .day-events {
@@ -259,6 +259,7 @@
 .event--funk {
   background: var(--cat-funk);
   color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .event--workshop {
@@ -269,12 +270,7 @@
 .event--milestone {
   background: var(--cat-milestone);
   color: var(--paper);
-}
-
-/* Auf dem schwarzen, ausgewählten Tag braucht Schwarz eine Kante. */
-.day.is-selected .event--milestone {
-  outline: 1px solid var(--paper);
-  outline-offset: -1px;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .is-done .event-title,
@@ -332,6 +328,10 @@
   text-underline-offset: 0.25em;
 }
 
+.legend-reset:hover {
+  color: var(--text-soft);
+}
+
 .swatch {
   width: 16px;
   height: 16px;
@@ -361,7 +361,7 @@
 .focus-card {
   padding: var(--space-300);
   border-radius: var(--radius-2xl);
-  background: var(--ink);
+  background: var(--page-deep);
 }
 
 .focus-date {
@@ -405,7 +405,6 @@
 
 .agenda-empty {
   padding: var(--space-300) var(--space-200);
-  color: var(--muted);
 }
 
 .focus-event,
@@ -461,8 +460,9 @@
 }
 
 .upcoming-block {
-  padding-top: var(--space-200);
-  border-top: 1px solid var(--line);
+  padding: var(--space-300);
+  border-radius: var(--radius-2xl);
+  background: var(--page-deep);
 }
 
 .upcoming {
@@ -554,14 +554,14 @@
   grid-template-columns: 64px minmax(0, 1fr);
   gap: var(--space-200);
   padding: var(--space-200);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--cal-rule);
 }
 
 .agenda-date {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .agenda-date strong {
@@ -570,7 +570,7 @@
   font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1;
-  color: var(--ink);
+  color: var(--paper);
 }
 
 .agenda-list {
@@ -581,19 +581,6 @@
 .agenda-event {
   border-radius: var(--radius-lg);
   padding: var(--space-100);
-}
-
-/* Unter 1200 px steht die Seitenleiste unter dem Raster statt es einzuengen. */
-@media (max-width: 1200px) {
-  .cal-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .cal-rail {
-    position: static;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
 }
 
 @media (max-width: 720px) {
@@ -619,38 +606,39 @@
 }
 
 /* --------------------------------------------------------------------------
-   Dialoge
+   Dialoge: dunkle Karte wie die Kacheln der Seite
    -------------------------------------------------------------------------- */
 
 .event-dialog {
   overflow: hidden;
-  border-radius: var(--radius-2xl);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3xl);
   width: min(100% - 2 * var(--page-pad), 520px);
   padding: 0;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page-deep);
+  color: var(--paper);
 }
 
 .event-dialog::backdrop {
-  background: rgba(10, 10, 11, 0.6);
+  background: rgba(10, 2, 3, 0.7);
 }
 
 .dialog-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-200);
-  padding: var(--space-200) var(--space-300);
-  background: var(--ink);
-  color: var(--paper);
+  padding: var(--space-300) var(--space-300) var(--space-200);
 }
 
 .dialog-head h2 {
-  font-size: var(--text-xl);
+  margin-top: var(--space-50);
+  font-size: var(--text-2xl);
+  line-height: var(--leading-2xl);
 }
 
 .dialog-close {
+  flex: none;
   border-radius: var(--radius-lg);
   width: var(--control);
   height: var(--control);
@@ -660,12 +648,17 @@
   font-size: var(--text-xl);
   line-height: 1;
   cursor: pointer;
+  transition: background-color var(--dur-color) var(--ease);
+}
+
+.dialog-close:hover {
+  background: var(--line-soft);
 }
 
 .dialog-body {
   display: grid;
   gap: var(--space-200);
-  padding: var(--space-300);
+  padding: var(--space-100) var(--space-300) var(--space-300);
 }
 
 .field {
@@ -674,12 +667,13 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 500;
+  color: var(--text-soft);
 }
 
 .field em {
   font-style: normal;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .field-row {
@@ -691,26 +685,34 @@
 .field input,
 .field select,
 .field textarea {
-  border-radius: var(--radius-lg);
-}
-
-.field input,
-.field select,
-.field textarea {
   width: 100%;
   min-height: var(--control);
   padding: var(--space-75) var(--space-100);
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  background: #fff;
-  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  color: var(--paper);
   font-family: var(--font-display);
   font-size: var(--text-base);
+  color-scheme: dark;
+  transition: border-color var(--dur-color) var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--paper);
 }
 
 .field :focus-visible,
-.event-dialog .btn:focus-visible {
-  outline-color: var(--page);
+.event-dialog .btn:focus-visible,
+.dialog-close:focus-visible {
+  outline-color: var(--paper);
 }
 
 .dialog-note,
@@ -719,7 +721,7 @@
 }
 
 .dialog-note {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .dialog-actions {
@@ -727,30 +729,28 @@
   justify-content: flex-end;
   gap: var(--space-100);
   padding: var(--space-200) var(--space-300);
-  border-top: 1px solid var(--rule);
-}
-
-/* Buttons auf Papier: dunkle Kante statt heller. */
-.event-dialog .btn {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-
-.event-dialog .btn:hover {
-  background: var(--ink);
-  color: var(--paper);
+  border-top: 1px solid var(--line-soft);
 }
 
 .event-dialog .btn--primary {
-  border-color: var(--page);
-  background: var(--page);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--page);
+}
+
+.event-dialog .btn--primary:hover {
+  border-color: #ffffff;
+  background: #ffffff;
 }
 
 .event-dialog .btn--danger {
   border-color: var(--danger);
   background: var(--danger);
-  color: var(--paper);
+  color: #ffffff;
+}
+
+.event-dialog .btn--danger:hover {
+  background: #d83a2d;
+  border-color: #d83a2d;
 }
 
 @media (max-width: 480px) {

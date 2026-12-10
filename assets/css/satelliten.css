@@ -74,7 +74,7 @@
 
 .sat-facts {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.6fr) minmax(0, 1.7fr);
   gap: var(--space-200);
   margin: 0;
 }
@@ -90,6 +90,7 @@
 
 .sat-facts dd {
   margin: var(--space-25) 0 0;
+  white-space: pre-line;
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   font-variant-numeric: tabular-nums;

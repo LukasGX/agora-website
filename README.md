@@ -52,6 +52,8 @@ Elektronik, Steuerungen, Messdatenverarbeitung). Mögliche Unterstützung:
 | `index.html`                                     | Start: Überblick über beide Projekte |
 | `lorawan.html`                                   | Projekt 1: LoRaWAN-Gateway-System    |
 | `funkstation.html`                               | Projekt 2: Funkstation               |
+| `meshcore.html`                                  | MeshCore: Notfall-Kommunikation      |
+| `sdr.html`                                       | OpenWebRX+ (Platzhalter)            |
 | `ueber-uns.html`                                 | Team, Unterstützung, Kontakt         |
 | `kalender.html`                                  | Projektkalender                      |
 | `impressum.html`, `datenschutz.html`, `404.html` | Rechtliches und Fehlerseite          |

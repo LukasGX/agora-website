@@ -145,7 +145,8 @@
    Großer Leitsatz: Wörter werden beim Scrollen nacheinander hell.
    -------------------------------------------------------------------------- */
 
-.tagline {
+.tagline,
+.section__body > p.tagline {
   max-width: var(--measure-hero);
   color: var(--text);
 }
@@ -399,4 +400,65 @@
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   color: var(--text-soft);
+}
+
+/* Große Verlinkung auf einen Artikel, volle Breite. */
+.feature-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-300);
+  width: 100%;
+  margin-top: var(--space-300);
+  padding: var(--space-300);
+  border-radius: var(--radius-2xl);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-color) var(--ease),
+    transform var(--dur-color) var(--ease);
+}
+
+/* Hover wie beim Standard-Button: hebt sich um 2 px, Fläche etwas dunkler. */
+.feature-link:hover {
+  background: var(--paper-dim);
+  transform: translateY(calc(-1 * var(--space-25)));
+}
+
+.feature-link:active {
+  transform: scale(0.99);
+}
+
+.feature-link__text {
+  display: grid;
+  gap: var(--space-100);
+}
+
+.feature-link .label {
+  color: var(--muted);
+}
+
+.feature-link strong {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  line-height: var(--leading-2xl);
+}
+
+.feature-link__text > span:last-child {
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--muted);
+}
+
+.feature-link__arrow {
+  flex: none;
+  font-size: var(--text-3xl);
+  line-height: 1;
+  transition: transform var(--dur-move) var(--ease);
+}
+
+.feature-link:hover .feature-link__arrow {
+  transform: translateX(8px);
 }

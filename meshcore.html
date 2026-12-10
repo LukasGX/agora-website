@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#56070c" />
+    <meta
+      name="description"
+      content="MeshCore: ein Peer-to-Peer-Funknetz für die Notfall-Kommunikation ohne Mobilfunk und Internet."
+    />
+    <title>MeshCore — Funkstation &amp; Smart City Lindau</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/content.css" />
+    <script src="assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html">
+          <img class="brand__mark" src="assets/img/logo.svg" width="36" height="36" alt="" />
+          <span>Funkstation &amp; Smart City Lindau</span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+          <a href="index.html">Start</a>
+          <a href="lorawan.html">LoRaWAN</a>
+          <a href="funkstation.html">Funkstation</a>
+          <a href="meshcore.html" aria-current="page">MeshCore</a>
+          <a href="satelliten.html">Satelliten</a>
+          <a href="sdr.html">SDR</a>
+          <a href="ueber-uns.html">Über uns</a>
+          <a href="kalender.html">Kalender</a>
+          <a class="site-nav__contact" href="mailto:mail@bodensee-gymnasium.de" target="_blank" rel="noopener">Kontakt</a>
+        </nav>
+        <a class="header-cta" href="mailto:mail@bodensee-gymnasium.de" target="_blank" rel="noopener">Kontakt</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <header class="page-head">
+        <h1>MeshCore</h1>
+        <p class="lead">
+          Ein Funknetz für den Katastrophenfall: Menschen schreiben einander Nachrichten, auch wenn Mobilfunk und Internet ausgefallen sind.
+        </p>
+      </header>
+
+      <div class="track">
+        <div class="track__line" aria-hidden="true"><span class="track__fill"></span></div>
+
+        <section class="section" aria-labelledby="ziel-title">
+          <p class="label section__label">Ziel</p>
+          <div class="section__body" data-reveal>
+            <h2 id="ziel-title">Notfall-Kommunikation</h2>
+            <ul class="bullets">
+              <li>Alternative Kommunikationsstruktur für den Katastrophenfall</li>
+              <li>Peer-to-Peer-Funknetz: Menschen schreiben miteinander, ohne Mobilfunk und Internet</li>
+              <li>Repeater unterstützen das Netz und erweitern die Reichweite</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="technik-title">
+          <p class="label section__label">Technik</p>
+          <div class="section__body" data-reveal>
+            <h2 id="technik-title">So kommt eine Nachricht an</h2>
+            <div class="card">
+              <ul class="bullets">
+                <li><strong>MeshCore-App:</strong> Die Nachricht wird in der App geschrieben</li>
+                <li><strong>Companion:</strong> Der Sender für MeshCore. Die App übergibt ihm die Nachricht</li>
+                <li><strong>Funk:</strong> Der Companion versendet die Nachricht per Funk</li>
+                <li><strong>Repeater:</strong> Sie erweitern die Reichweite des Netzes</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="standorte-title">
+          <p class="label section__label">Standorte</p>
+          <div class="section__body" data-reveal>
+            <h2 id="standorte-title">Vorsorge für den Landkreis</h2>
+            <ul class="bullets">
+              <li>Mehrere Standorte auf Gemeindeebene</li>
+              <li>Die Erfahrungen gehen an den Landkreis</li>
+              <li>Das ist ein Beitrag zur Katastrophenvorsorge</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="stand-title">
+          <p class="label section__label">Stand</p>
+          <div class="section__body" data-reveal>
+            <h2 id="stand-title">Aktuell: Test der Technik</h2>
+            <p class="lead">
+              Aktuell testen wir die Technik.
+            </p>
+            <div class="btn-row">
+              <a class="btn" href="satelliten.html">Weiter zu Satelliten</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell site-footer__inner">
+        <div class="site-footer__about">
+          <p class="site-footer__title">Funkstation &amp; Smart City Lindau</p>
+          <p>P-Seminar Physik 2026/27 · Bodensee-Gymnasium Lindau</p>
+          <p class="site-footer__note">
+            Die Umsetzung hängt von Projektverlauf, technischer Machbarkeit und Finanzierung ab.
+          </p>
+        </div>
+        <nav aria-label="Projekt">
+          <p class="label">Projekt</p>
+          <ul>
+            <li><a href="lorawan.html">LoRaWAN Gateway System</a></li>
+            <li><a href="funkstation.html">Funkstation</a></li>
+            <li><a href="meshcore.html">MeshCore</a></li>
+            <li><a href="satelliten.html">Satelliten</a></li>
+            <li><a href="sdr.html">SDR</a></li>
+            <li><a href="ueber-uns.html">Über uns</a></li>
+            <li><a href="kalender.html">Kalender</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Rechtliches">
+          <p class="label">Rechtliches</p>
+          <ul>
+            <li><a href="impressum.html">Impressum</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

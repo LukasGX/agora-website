@@ -19,7 +19,7 @@
     <script src="assets/js/site.js" defer></script>
     <script src="assets/js/kalender.js" defer></script>
   </head>
-  <body class="page-wide">
+  <body>
     <a class="skip-link" href="#main">Zum Kalender springen</a>
 
     <header class="site-header">
@@ -32,12 +32,14 @@
           <a href="index.html">Start</a>
           <a href="lorawan.html">LoRaWAN</a>
           <a href="funkstation.html">Funkstation</a>
+          <a href="meshcore.html">MeshCore</a>
           <a href="satelliten.html">Satelliten</a>
+          <a href="sdr.html">SDR</a>
           <a href="ueber-uns.html">Über uns</a>
           <a href="kalender.html" aria-current="page">Kalender</a>
-          <a class="site-nav__contact" href="mailto:mail@bodensee-gymnasium.de">Kontakt</a>
+          <a class="site-nav__contact" href="mailto:mail@bodensee-gymnasium.de" target="_blank" rel="noopener">Kontakt</a>
         </nav>
-        <a class="header-cta" href="mailto:mail@bodensee-gymnasium.de">Kontakt</a>
+        <a class="header-cta" href="mailto:mail@bodensee-gymnasium.de" target="_blank" rel="noopener">Kontakt</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menü öffnen">
           <span></span><span></span>
         </button>
@@ -58,6 +60,23 @@
           <button type="button" class="btn btn--solid" id="addEvent">+ Termin</button>
         </div>
       </header>
+
+      <aside class="cal-rail" aria-label="Tagesdetails und nächste Termine">
+        <section class="focus-card" aria-labelledby="focus-label">
+          <p class="label" id="focus-label">Ausgewählter Tag</p>
+          <div class="focus-date">
+            <strong id="focusDay">—</strong>
+            <span id="focusMonth">Datum<br />wählen</span>
+          </div>
+          <p class="focus-meta" id="focusMeta">—</p>
+          <div class="focus-events" id="focusEvents"></div>
+        </section>
+
+        <section class="upcoming-block" aria-labelledby="upcoming-label">
+          <h2 class="label" id="upcoming-label">Nächste Termine</h2>
+          <ol class="upcoming" id="upcoming"></ol>
+        </section>
+      </aside>
 
         <div class="legend" id="legend" aria-label="Kategorien filtern">
           <button type="button" class="legend-btn" data-cat="sensor" aria-pressed="true">
@@ -81,23 +100,6 @@
           <div class="agenda" id="agenda" aria-label="Termine des Monats"></div>
 
         </section>
-
-        <aside class="cal-rail" aria-label="Tagesdetails und nächste Termine">
-          <section class="focus-card" aria-labelledby="focus-label">
-            <p class="label" id="focus-label">Ausgewählter Tag</p>
-            <div class="focus-date">
-              <strong id="focusDay">—</strong>
-              <span id="focusMonth">Datum<br />wählen</span>
-            </div>
-            <p class="focus-meta" id="focusMeta">—</p>
-            <div class="focus-events" id="focusEvents"></div>
-          </section>
-
-          <section class="upcoming-block" aria-labelledby="upcoming-label">
-            <h2 class="label" id="upcoming-label">Nächste Termine</h2>
-            <ol class="upcoming" id="upcoming"></ol>
-          </section>
-        </aside>
       </div>
 
       <p class="storage-note" id="storageNote" role="status" hidden>
@@ -119,7 +121,9 @@
           <ul>
             <li><a href="lorawan.html">LoRaWAN Gateway System</a></li>
             <li><a href="funkstation.html">Funkstation</a></li>
+            <li><a href="meshcore.html">MeshCore</a></li>
             <li><a href="satelliten.html">Satelliten</a></li>
+            <li><a href="sdr.html">SDR</a></li>
             <li><a href="ueber-uns.html">Über uns</a></li>
             <li><a href="kalender.html">Kalender</a></li>
           </ul>
