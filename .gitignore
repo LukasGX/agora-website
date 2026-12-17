@@ -4,3 +4,6 @@
 /data/*.tmp
 __pycache__/
 *.pyc
+
+# Claude Code local config
+.claude/
