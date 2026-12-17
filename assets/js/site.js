@@ -182,9 +182,52 @@
     paint();
   };
 
+  /* Projektkarten auf der Startseite als Karussell (Splide, assets/vendor). */
+  const initProjectCarousel = () => {
+    const root = document.querySelector(".projects.splide");
+    if (!root || !window.Splide) return;
+
+    const splide = new window.Splide(root, {
+      type: "loop",
+      focus: "center",
+      perPage: 1,
+      padding: "18%",
+      gap: "var(--space-100)",
+      speed: reduceMotion.matches ? 0 : 500,
+      breakpoints: {
+        1000: { padding: "10%" },
+        599: { padding: "8%" },
+      },
+      i18n: {
+        prev: "Vorheriges Projekt",
+        next: "Nächstes Projekt",
+        first: "Zum ersten Projekt",
+        last: "Zum letzten Projekt",
+        slideX: "Zu Projekt %s",
+        pageX: "Zu Seite %s",
+        carousel: "Karussell",
+        select: "Projekt auswählen",
+        slide: "Projekt",
+        slideLabel: "%s von %s",
+      },
+    });
+
+    /* Splide setzt is-active erst nach der Bewegung. Die Hervorhebung soll
+       sofort beim Start wechseln, daher eine eigene Klasse auf „move“. */
+    const focus = (index) => {
+      splide.Components.Slides.get(true).forEach((slide) => {
+        slide.slide.classList.toggle("is-focus", slide.index === index);
+      });
+    };
+    splide.on("mounted", () => focus(splide.index));
+    splide.on("move", (newIndex) => focus(newIndex));
+    splide.mount();
+  };
+
   initNav();
   initHeader();
   initReveals();
   initScroll();
   initHeroStrokes();
+  initProjectCarousel();
 })();

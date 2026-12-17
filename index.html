@@ -31,7 +31,9 @@
 		<link rel="stylesheet" href="assets/css/tokens.css" />
 		<link rel="stylesheet" href="assets/css/base.css" />
 		<link rel="stylesheet" href="assets/css/content.css" />
+		<link rel="stylesheet" href="assets/vendor/splide-core.min.css" />
 		<link rel="stylesheet" href="assets/css/home.css" />
+		<script src="assets/vendor/splide.min.js" defer></script>
 		<script src="assets/js/site.js" defer></script>
 	</head>
 	<body>
@@ -160,7 +162,12 @@
 								Verbindungen zu Forschungsstationen.
 							</p>
 
-							<div class="projects">
+							<div
+								class="splide projects"
+								aria-label="Die Projekte">
+								<div class="splide__track">
+								<ul class="splide__list">
+								<li class="splide__slide">
 								<a
 									class="project project--lorawan"
 									href="lorawan.html">
@@ -188,7 +195,9 @@
 												d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg
 									></span>
 								</a>
+								</li>
 
+								<li class="splide__slide">
 								<a
 									class="project project--funk"
 									href="funkstation.html">
@@ -216,6 +225,39 @@
 												d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg
 									></span>
 								</a>
+								</li>
+
+								<li class="splide__slide">
+								<a
+									class="project project--meshcore"
+									href="meshcore.html">
+									<img
+										class="project__img"
+										src="assets/img/meshcore-placeholder.svg"
+										width="800"
+										height="500"
+										loading="lazy"
+										decoding="async"
+										alt="" />
+									<span class="project__no"
+										><b><span>3</span></b
+										>Projekt 3 · Mesh</span
+									>
+									<h3>MeshCore</h3>
+									<p>Solarbetriebene Funkknoten reichen Nachrichten weiter, auch ohne Mobilfunk und Internet.</p>
+									<span class="project__more"
+										>Zum MeshCore Projekt
+										<svg
+											class="icon"
+											viewBox="0 0 256 256"
+											aria-hidden="true">
+											<path
+												d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z" /></svg
+									></span>
+								</a>
+								</li>
+								</ul>
+								</div>
 							</div>
 						</div>
 					</section>

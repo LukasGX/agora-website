@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- Platzhalter, bis ein Foto vom MeshCore-Projekt vorliegt. -->
+  <rect width="800" height="500" fill="#6e1219"/>
+  <g fill="none" stroke="#dfcfc0" stroke-opacity="0.45" stroke-width="3">
+    <path d="M200 150L400 250L600 140M200 150L260 360L400 250L540 370L600 140M260 360L540 370"/>
+  </g>
+  <g fill="#dfcfc0">
+    <circle cx="200" cy="150" r="12"/><circle cx="400" cy="250" r="16"/><circle cx="600" cy="140" r="12"/>
+    <circle cx="260" cy="360" r="12"/><circle cx="540" cy="370" r="12"/>
+  </g>
+</svg>

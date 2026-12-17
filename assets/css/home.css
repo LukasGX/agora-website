@@ -133,48 +133,153 @@
 }
 
 /* --------------------------------------------------------------------------
-   Die zwei Projekte: farblich getrennt wie im Kalender.
-   Projekt 1 auf Papier, Projekt 2 auf Dunkelrot.
+   Die Projekte: Karussell (Splide). Die Karte in der Mitte ist aktiv, breit
+   und auf Papier; die Nachbarn links und rechts ragen dunkel ins Bild.
    -------------------------------------------------------------------------- */
 
+/* Die Spur läuft über die volle Breite; die halb sichtbaren Nachbarkarten
+   blenden an beiden Rändern in die Seitenfarbe aus. Die Pfeile liegen über
+   der Blende. Die Spur bekommt oben und unten Luft, damit die Karte beim
+   Hover nicht abgeschnitten wird. Die Blendenbreite entspricht dem
+   „padding“ in site.js. */
 .projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-300);
+  --fade-width: 18%;
+  position: relative;
 }
 
+.projects::before,
+.projects::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: var(--fade-width);
+  pointer-events: none;
+}
+
+.projects::before {
+  left: 0;
+  background: linear-gradient(to right, var(--page) 15%, transparent);
+}
+
+.projects::after {
+  right: 0;
+  background: linear-gradient(to left, var(--page) 15%, transparent);
+}
+
+.projects .splide__track {
+  padding-block: var(--space-50);
+}
+
+.projects .splide__slide {
+  display: flex;
+}
+
+.projects .splide__slide > .project {
+  flex: 1;
+}
+
+/* Pfeile mittig neben der Spur; die Punkte darunter sind 10 + 16 px hoch. */
+.projects .splide__arrow {
+  position: absolute;
+  top: calc(50% - 13px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: border-color var(--dur-color) var(--ease);
+}
+
+.projects .splide__arrow--prev {
+  left: 0;
+}
+
+.projects .splide__arrow--next {
+  right: 0;
+}
+
+.projects .splide__arrow:hover:not(:disabled) {
+  border-color: var(--paper);
+}
+
+.projects .splide__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.projects .splide__arrow svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.projects .splide__arrow--prev svg {
+  transform: scaleX(-1);
+}
+
+.projects .splide__pagination {
+  gap: var(--space-100);
+  margin-top: var(--space-200);
+  padding: 0;
+}
+
+.projects .splide__pagination__page {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--paper);
+  border-radius: var(--radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.projects .splide__pagination__page.is-active {
+  background: var(--paper);
+}
+
+/* Inaktive Karten: dunkel und etwas kleiner. Die aktive Karte trägt Papier. */
 .project {
   display: flex;
   flex-direction: column;
   padding: var(--space-400);
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: var(--radius-3xl);
+  background: var(--page-deep);
   text-decoration: none;
+  transform: scale(0.92);
   transition:
-    transform var(--dur-move) var(--ease),
-    border-color var(--dur-color) var(--ease);
+    transform 250ms var(--ease),
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    border-color 200ms var(--ease);
 }
 
 .project:hover {
+  border-color: var(--paper);
+}
+
+.is-focus > .project {
+  border-color: transparent;
+  background: var(--paper);
+  color: var(--ink);
+  transform: none;
+}
+
+.is-focus > .project:hover {
   transform: translateY(calc(-1 * var(--space-50)));
 }
 
-.project:active {
+.is-focus > .project:active {
   transform: scale(0.98);
-}
-
-.project--lorawan {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.project--funk {
-  border-color: var(--line);
-  background: var(--page-deep);
-}
-
-.project--funk:hover {
-  border-color: var(--paper);
 }
 
 /* Das Hochformat-Foto wird so beschnitten, dass die Gesichter im Bild bleiben. */
@@ -204,11 +309,11 @@
 }
 
 .project__no b span {
-  color: var(--paper);
+  color: var(--page-deep);
 }
 
-.project--funk .project__no b span {
-  color: var(--page-deep);
+.is-focus > .project .project__no b span {
+  color: var(--paper);
 }
 
 .project h3 {
@@ -260,11 +365,20 @@
 
 @media (max-width: 1000px) {
   .projects {
-    grid-template-columns: 1fr;
+    --fade-width: 10%;
   }
 }
 
+/* Auf dem Handy reicht Wischen und die Punkte: keine Pfeile, volle Breite. */
 @media (max-width: 599px) {
+  .projects {
+    --fade-width: 8%;
+  }
+
+  .projects .splide__arrows {
+    display: none;
+  }
+
   .project {
     padding: var(--space-300);
   }
@@ -276,7 +390,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project:hover {
+  .project,
+  .is-focus > .project:hover {
     transform: none;
   }
 }
